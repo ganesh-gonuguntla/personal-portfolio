@@ -871,6 +871,66 @@ footer{
   animation:ecgMove 4s linear infinite}
 @keyframes ecgMove{from{background-position:0 96%,0 0}to{background-position:160px 96%,0 0}}
 
+/* Ramayana RAG — ancient epic theme */
+.pt-rama{--blue:#c4540a;--bgc:#fef7ed;position:relative;overflow:hidden}
+.pt-rama::after{
+  background:
+    /* bow and arrow — bottom-right */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cg fill='none' stroke='%23c4540a' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- bow arc --%3E%3Cpath d='M90 15 C65 15 30 40 25 70 C20 100 45 130 70 135' stroke-opacity='0.18' stroke-width='2'/%3E%3C!-- bowstring --%3E%3Cline x1='90' y1='15' x2='70' y2='135' stroke-opacity='0.14' stroke-width='1'/%3E%3C!-- arrow shaft --%3E%3Cline x1='30' y1='110' x2='95' y2='30' stroke-opacity='0.16' stroke-width='1.4'/%3E%3C!-- arrowhead --%3E%3Cpath d='M95 30 L88 28 L90 35 Z' fill='%23c4540a' fill-opacity='0.18' stroke-opacity='0.2'/%3E%3C!-- arrow fletching --%3E%3Cpath d='M32 108 L26 115 M32 108 L24 106' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 10px) calc(100% - 5px)/100px 120px no-repeat,
+    /* Indian mukut (crown) — top-right */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cg fill='none' stroke='%23d4a03c' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- crown base --%3E%3Cpath d='M15 55 Q15 62 20 65 L80 65 Q85 62 85 55' stroke-opacity='0.2' stroke-width='1.5' fill='%23d4a03c' fill-opacity='0.04'/%3E%3C!-- crown peaks --%3E%3Cpath d='M15 55 L20 30 L30 48 L38 18 L50 45 L62 18 L70 48 L80 30 L85 55' stroke-opacity='0.18' stroke-width='1.5' fill='%23d4a03c' fill-opacity='0.05'/%3E%3C!-- jewels on peaks --%3E%3Ccircle cx='20' cy='28' r='2.5' fill='%23c4540a' fill-opacity='0.15' stroke='none'/%3E%3Ccircle cx='38' cy='16' r='3' fill='%23c4540a' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='50' cy='43' r='2' fill='%23d4a03c' fill-opacity='0.15' stroke='none'/%3E%3Ccircle cx='62' cy='16' r='3' fill='%23c4540a' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='80' cy='28' r='2.5' fill='%23c4540a' fill-opacity='0.15' stroke='none'/%3E%3C!-- center jewel (large) --%3E%3Ccircle cx='50' cy='22' r='4' fill='%23c4540a' fill-opacity='0.12' stroke='%23d4a03c' stroke-opacity='0.2'/%3E%3C!-- crown band decoration --%3E%3Cpath d='M20 58 Q35 52 50 58 Q65 52 80 58' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 15px) 8px/90px 70px no-repeat,
+    /* temple silhouette at the bottom */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100'%3E%3Cg fill='%23c4540a' fill-opacity='0.06' stroke='%23c4540a' stroke-opacity='0.09' stroke-width='0.8'%3E%3Cpath d='M160 100V55h-5l15-20h5l-3-5 8-12 8 12-3 5h5l15-20h-5V100'/%3E%3Cpath d='M200 35l-3-8 3-10 3 10-3 8'/%3E%3Cpath d='M0 100V80h20v-10h10V60h10v10h10v10h20V100'/%3E%3Cpath d='M330 100V70h10V55l10-15 10 15v15h10V100'/%3E%3C/g%3E%3C/svg%3E") center bottom/400px 100px repeat-x,
+    /* sacred glow orbs */
+    radial-gradient(circle at 88% 12%,rgba(212,160,60,0.14) 0%,transparent 35%),
+    radial-gradient(circle at 8% 88%,rgba(196,84,10,0.10) 0%,transparent 40%),
+    /* warm parchment gradient */
+    linear-gradient(160deg,rgba(254,243,225,0.5),rgba(253,230,190,0.3) 50%,rgba(254,243,225,0.5));
+  animation:ramaGlow 8s ease-in-out infinite alternate
+}
+/* decorative bow-and-arrow motif via box-shadow particles */
+.pt-rama::before{
+  content:'COORD // FIG';
+  background:var(--bgc);z-index:2
+}
+/* sacred fire / diya flicker glow */
+@keyframes ramaGlow{
+  0%{background-position:calc(100% - 10px) calc(100% - 5px),calc(100% - 15px) 8px,0 100%,0 0,0 0,0 0;opacity:0.85}
+  50%{background-position:calc(100% - 10px) calc(100% - 5px),calc(100% - 15px) 5px,8px 100%,0 0,0 0,0 0;opacity:1}
+  100%{background-position:calc(100% - 10px) calc(100% - 5px),calc(100% - 15px) 8px,0 100%,0 0,0 0,0 0;opacity:0.85}
+}
+/* extra decorative layer: floating sacred symbols */
+.pt-rama .project-name{
+  background:linear-gradient(90deg,#8b3a06,#c4540a,#d4a03c,#c4540a);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:ramaShine 4s linear infinite;
+  font-weight:700
+}
+@keyframes ramaShine{to{background-position:300% 0}}
+/* warm golden glow on hover */
+.pt-rama:hover{
+  border-color:#c4540a !important;
+  box-shadow:
+    0 0 20px rgba(196,84,10,0.15),
+    0 0 60px rgba(212,160,60,0.08),
+    0 24px 50px -28px rgba(196,84,10,0.3) !important
+}
+/* diya flame particle overlay */
+.pt-rama .project-num{
+  background:rgba(196,84,10,0.08);
+  border-color:rgba(196,84,10,0.25);
+  color:#8b3a06
+}
+.pt-rama .tag-blue{
+  border-color:rgba(196,84,10,0.35);
+  color:#8b3a06;
+  background:rgba(196,84,10,0.08)
+}
+.pt-rama .project-arrow{color:#c4540a}
+.pt-rama .tick{border-color:#c4540a}
+
 /* Certifications */
 .ct-mongo{--bgc:#f2fbf5}
 .ct-mongo:hover{border-color:#00a651}
